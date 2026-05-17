@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Система учета косметики</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 40px;
+            background: #f4f6f9;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+        }
+        th {
+            background: #2d6cdf;
+            color: white;
+        }
+        a.button {
+            background: #2d6cdf;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Система учета товаров магазина косметики</h1>
+
+<p><a class="button" href="/add">Добавить товар</a></p>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Название</th>
+        <th>Категория</th>
+        <th>Бренд</th>
+        <th>Цена</th>
+        <th>Количество</th>
+        <th>QR-код</th>
+        <th>Действия</th>
+    </tr>
+
+    {% for product in products %}
+    <tr>
+        <td>{{ product[0] }}</td>
+        <td>{{ product[1] }}</td>
+        <td>{{ product[2] }}</td>
+        <td>{{ product[3] }}</td>
+        <td>{{ product[4] }}</td>
+        <td>{{ product[5] }}</td>
+        <td>
+            <img src="{{ product[6] }}" width="80">
+        </td>
+        <td>
+            <a href="/delete/{{ product[0] }}">Удалить</a>
+        </td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+</body>
+</html>
